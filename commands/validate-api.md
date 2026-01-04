@@ -4,31 +4,33 @@ agent: test_agent
 model: anthropic/claude-3-5-sonnet-20241022
 ---
 
-Validate that the implemented API endpoints match the documented OpenAPI contracts and TypeScript type definitions.
+Confirm that the running API matches the documented contracts and type definitions.
 
-## Validation Steps
+## Preconditions
+- Latest OpenAPI spec (`docs/openapi.*`) and TypeScript contracts available.
+- API accessible locally or in staging.
+- Test harnesses or contract validators ready (e.g., Schemathesis, Dredd, supertest suites).
 
-1. **Contract Comparison**: Compare implemented endpoints with OpenAPI specification:
-   - Verify all documented endpoints exist
-   - Check request/response schemas match
-   - Validate authentication requirements are enforced
-   - Confirm error responses follow documented format
-2. **Type Checking**: Ensure TypeScript types align with implementation:
-   - Input types match request handlers
-   - Output types match response shapes
-   - No type mismatches or `any` usage
-3. **Test Coverage**: Verify test coverage for all contract requirements:
-   - All endpoints have corresponding tests
-   - Error cases are covered
-   - Authentication flows are tested
-4. **Documentation Sync**: Check that `docs/api-contracts.md` matches actual implementation
+## Validation Workflow
+1. **Contract diff** – Compare implementation routes to OpenAPI paths/operations; note missing/extraneous endpoints.
+2. **Schema checks** – Use tooling or targeted tests to assert request/response structures (status codes, payloads, error envelopes) align with the spec.
+3. **Auth & permissions** – Verify authentication schemes, scopes, and error responses behave as documented.
+4. **Type alignment** – Ensure TypeScript handlers adhere to the declared interfaces/Zod schemas (no `any`, correct discriminated unions).
+5. **Regression tests** – Run or extend contract-focused tests that hit every endpoint/edge case.
+6. **Report findings** – For each discrepancy, capture:
+   - Endpoint + scenario
+   - Expected vs actual behavior
+   - Severity/blocker status
+7. **Update `.migration/strategy.md`** with validation status, pass/fail metrics, and assigned follow-ups.
 
-## Output
+## Deliverables
+- Validation report summarizing checks performed, violations, and remediation recommendations.
+- Updated tests or fixtures covering any discovered gaps.
+- Strategy log entry documenting validation scope, results, and next steps.
 
-- Validation report with any discrepancies found
-- List of missing tests or incomplete implementations
-- Recommendations for fixing contract drift
-- Update `.migration/strategy.md` with validation status
+## Guardrails
+- Restrict edits to test/validation artifacts.
+- When ambiguity exists in the contract, pause and request clarification instead of guessing.
+- Prefer automated contract validation tools for repeatability; record commands used for future runs.
 
-Focus on observable behaviors and contract compliance, not implementation details.
-
+---

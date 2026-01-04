@@ -4,31 +4,37 @@ agent: migrate_base44
 model: anthropic/claude-3-5-sonnet-20241022
 ---
 
-Migrate a single endpoint from Base44 SDK to OpenAPI 3 REST following TDD principles.
+Execute a single Base44 → OpenAPI 3 endpoint migration using the TDD playbook.
+
+## Preconditions
+- Contracts available in `docs/openapi.*` and `docs/api-contracts.md`.
+- Corresponding TypeScript types in place.
+- Tests planned (unit/integration/e2e) with acceptance criteria documented.
+- Feature branch created via `create-branch`.
 
 ## Migration Workflow
+1. **Identify scope** – Confirm the exact Base44 SDK call(s), affected UI flows, and DB tables for the endpoint.
+2. **Write/extend tests first** – Author or update Jest/Playwright specs covering:
+   - Happy paths and edge cases
+   - Auth/permission checks
+   - Validation and error payloads
+3. **Implement backend** – Build the REST handler adhering to the OpenAPI contract:
+   - Explicit request validation (Zod/class-validator/etc.)
+   - Authentication/authorization middleware
+   - Consistent error handling (`problem+json` or documented schema)
+4. **Update data layer** – Adjust services, repositories, and migrations if the new endpoint requires schema tweaks.
+5. **Synchronize docs** – Reflect any refinements in TypeScript types and `docs/api-contracts.md`.
+6. **Run and capture tests** – Execute relevant suites; collect logs for the migration report.
+7. **Strategy update** – Append results, follow-ups, and TODOs to `.migration/strategy.md`.
 
-1. **Identify Endpoint**: Review Base44 SDK usage and identify the endpoint to migrate
-2. **Write Tests First**: Create `*.test.ts` or Playwright specs for:
-   - Expected request/response behaviors
-   - Error cases and edge conditions
-   - Authentication requirements
-   - Data validation rules
-3. **Define Contracts**: Ensure TypeScript types and OpenAPI schemas exist in `docs/api-contracts.md`
-4. **Implement Backend**: Create OpenAPI 3 REST endpoint:
-   - Use explicit input/output models
-   - Implement authentication/authorization
-   - Add proper error handling
-   - Document with TsDoc comments
-5. **Run Tests**: Execute test suite and ensure all tests pass
-6. **Update Documentation**: Update `.migration/strategy.md` with completion status
+## Deliverables
+- Passing tests demonstrating the new REST endpoint.
+- Implementation matching the documented contract (code + types + OpenAPI snippet).
+- Updated strategy log with status, test evidence, and pending work.
 
-## Requirements
+## Guardrails
+- No deviation from contracts without updating docs/tests first.
+- Remove superseded Base44 code paths instead of leaving dead code.
+- Escalate blockers (e.g., missing schema, unclear auth) before proceeding.
 
-- Backend-first approach - frontend integration comes after backend is tested
-- All tests must pass before considering endpoint complete
-- Follow strict TypeScript typing (no `any`)
-- Document security, performance, and edge cases
-
-Specify the endpoint name or path when invoking this command.
-
+---

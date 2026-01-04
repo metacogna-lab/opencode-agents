@@ -4,37 +4,33 @@ agent: base44_analysis
 model: anthropic/claude-3-5-sonnet-20241022
 ---
 
-Update migration documentation to reflect current progress, findings, and next steps.
+Keep the migration knowledge base synchronized with reality. Operate in documentation-only mode.
 
-## Documentation Updates
+## Preconditions
+- Most recent implementation/test updates reviewed.
+- Access to `docs/`, `.migration/strategy.md`, and any `tasks/` artifacts.
 
-1. **Strategy File**: Update `.migration/strategy.md` with:
-   - Completed migration steps
-   - Current phase status
-   - Next actions and priorities
-   - Blockers or issues encountered
-2. **API Contracts**: Update `docs/api-contracts.md` with:
-   - New endpoint documentation
-   - Updated request/response schemas
-   - Authentication changes
-   - Error handling updates
-3. **Analysis Docs**: Update analysis documentation in `docs/` with:
-   - New findings from code review
-   - Updated Base44 SDK mappings
-   - Security considerations
-   - Performance implications
-4. **Progress Summary**: Create or update progress summary including:
-   - Completed endpoints
-   - Remaining work
-   - Test coverage status
-   - Known issues
+## Documentation Workflow
+1. **Audit state** – Compare current code/tests versus documented contracts to identify drift.
+2. **Update `.migration/strategy.md`** with:
+   - Completed steps (mark done + link to commits/tests)
+   - Active work items with owners/ETA
+   - Next actions and explicit blockers
+3. **Refresh `docs/api-contracts.md`**:
+   - Add/modify endpoint tables, request/response schemas, error references, auth guidance.
+   - Include sample payloads and validation constraints.
+4. **Enhance analysis docs** (`docs/`):
+   - Share new findings (frontend flows, Base44 deltas, security/perf implications).
+   - Capture diagrams or data flow summaries when helpful.
+5. **Summarize progress** – Add a short progress recap (what changed, impact, open risks) so other agents can pick up instantly.
 
-## Guidelines
+## Deliverables
+- Updated `docs/` content reflecting the latest contracts, risks, and decisions.
+- `.migration/strategy.md` entries aligned with the new documentation.
 
-- Use structured Markdown with tables and code blocks
-- Include examples and code snippets where helpful
-- Document security, edge cases, and performance considerations
-- Keep documentation technical and actionable
+## Guardrails
+- No production code edits.
+- Cite source files/commits when documenting behavior.
+- Flag mismatches or questions rather than guessing; assign owners in the strategy log.
 
-Only modify files in `docs/` and `.migration/` directories - no application code changes.
-
+---

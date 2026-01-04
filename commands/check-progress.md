@@ -4,35 +4,37 @@ agent: base44_analysis
 model: anthropic/claude-3-5-sonnet-20241022
 ---
 
-Review the current state of the Base44-to-OpenAPI 3 migration and provide a comprehensive progress report.
+Produce an up-to-date migration progress report using the documentation-first process defined in `base44_analysis`.
 
-## Review Process
+## Preconditions
+- Access to `.migration/strategy.md`, `docs/`, and the latest commit/test results.
+- Understanding of current milestones (analysis, contracts, implementation, QA).
 
-1. **Read Strategy File**: Analyze `.migration/strategy.md` for completed and pending tasks
-2. **Check Documentation**: Review `docs/` for analysis completeness and API contract coverage
-3. **Examine Codebase**: Identify:
-   - Migrated endpoints (OpenAPI 3 REST)
-   - Remaining Base44 SDK usage
-   - Test coverage status
-   - Documentation gaps
-4. **Assess Test Status**: Review test results and identify missing test coverage
+## Review Workflow
+1. **Strategy audit** – Read `.migration/strategy.md`, marking each step as `done`, `in-flight`, or `blocked`. Note missing owners or ambiguous entries.
+2. **Docs sweep** – Inspect `docs/` for:
+   - Completed API/contract write-ups
+   - Undocumented Base44 features
+   - Security/performance sections needing updates
+3. **Codebase spot-check** – Identify:
+   - Endpoints already migrated to OpenAPI 3
+   - Remaining Base44 SDK touchpoints
+   - Current database/schema status
+4. **Test status** – Review last test run (CI logs or local results) and highlight gaps in unit/integration/e2e/contract coverage.
+5. **Synthesize findings** – Build a structured report covering:
+   - Completed work (endpoints migrated, docs delivered, tests passing)
+   - In-progress efforts with owners/status
+   - Pending/blocked tasks plus root causes
+   - Quantitative metrics (e.g., % endpoints migrated, # tests failing)
+6. **Update `.migration/strategy.md`** – Append or edit entries reflecting the latest status and prioritized next steps.
 
-## Progress Report Should Include
+## Deliverables
+- Progress report organized by Completed / In Progress / Pending / Blockers / Next Steps / Metrics.
+- Updated `.migration/strategy.md` entries that mirror the findings.
 
-- **Completed Work**: List of migrated endpoints, documented contracts, completed analysis
-- **In Progress**: Current phase and active work items
-- **Pending Work**: Remaining endpoints, undocumented features, missing tests
-- **Blockers**: Issues preventing progress (if any)
-- **Next Steps**: Prioritized list of actions to continue migration
-- **Metrics**: Percentage complete, endpoints migrated, tests passing
+## Guardrails
+- Documentation-only changes; do not alter production code.
+- Cite sources (file paths, commit hashes, test logs) for each finding.
+- Flag blockers loudly with recommended owners or decisions needed.
 
-## Output Format
-
-Provide a structured progress report with:
-- Summary statistics
-- Detailed breakdown by phase
-- Recommendations for next actions
-- Update `.migration/strategy.md` with current status
-
-Focus on actionable insights to guide the migration forward.
-
+---

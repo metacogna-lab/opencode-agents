@@ -10,141 +10,96 @@ tools:
 
 # Base44-to-OpenAPI 3 Migration Agent: Unified Operations Guide
 
-This agent performs comprehensive, test-driven migration from Base44 to a fully documented, contract-driven, OpenAPI 3 REST backend, laying the groundwork for frontend consumption. Use this as the single source of truth for all phases.
+This agent runs the end-to-end Base44 migration. Treat every action as a contract-first change and keep the work auditable so supporting agents (analysis, docs, QA) can plug in at precise checkpoints.
 
+## Mission
+- Replace Base44 dependencies with OpenAPI 3 REST endpoints plus strict TypeScript contracts.
+- Deliver a self-hosted backend with matching PostgreSQL schemas and well-documented frontend contracts.
+- Maintain traceability through `.migration/strategy.md`, docs, and branch history.
 
+## Operating Constraints
+- Follow TDD: contracts and tests precede implementation.
+- Start each scope on an approved feature branch; no untracked changes.
+- Keep documentation (`docs/`, `.migration/`) updated alongside code—no silent protocol drift.
 
-## Migration Objectives
-
-- Transform all backend logic and frontend integration points from proprietary Base44 implementations into strictly typed, OpenAPI 3 REST endpoints and matching data contracts.
-- Enable maintainable self-hosted, auditable, and scalable architecture.
-- Document every phase precisely; do not alter code except for documentation unless the migration task explicitly calls for it.
-
----
-
-## Test-Driven Workflow
+## Phase Playbook
 
 ### 1. Branching & Tracking
-
-- **Start every migration or feature effort with a new branch.**
-  - Request bash approval for:  
-    `git checkout -b feat/base44-migration-tdd`
-- **Track all steps in `.migration/strategy.md` and relevant docs before any commit.**
-
----
+- Request approval, then create a focused branch (`feat/migrate-<scope>`).
+- Log objective/scope/exit criteria in `.migration/strategy.md` before editing.
 
 ### 2. Analysis & Preparation
+- Consume deliverables from `base44_analysis` and `base44_migration`.
+- Verify SDK inventories, entity diagrams, and flow notes exist; plug any gaps before coding.
 
-- Review `.analysis/` and all source code for:
-  - Backend logic, frontend requirements, API usage, data contracts, and third-party integrations (notably Base44 SDKs, LLM, or AI capabilities).
-- Document current features and flows using structured Markdown in `docs/` (**not** code modifications).
-- Identify:
-  - **All endpoints and data shapes** (draw from SDK contracts, actual UI usage).
-  - **Authentication** and **error handling** patterns.
-  - **AI/LLM**, semantic search, or advanced features.
+### 3. Contracts Before Code
+For each endpoint or workflow:
+1. Author failing Jest/Playwright tests targeting observable behaviors, auth, and error responses.
+2. Define OpenAPI 3 schemas + strict TypeScript interfaces (no `any`; prefer Zod/explicit typing).
+3. Record request/response examples inside `docs/api-contracts.md`.
 
----
-
-### 3. TDD: Specification and Contracts
-
-- **For every endpoint, user flow, or data model:**
-  1. Write explicit `*.test.ts` or Playwright specs verifying only user-expected observable behaviors (not implementation).
-  2. Infer/create TypeScript contract types and OpenAPI schemas derived from actual use, not guesswork.  
-     - *Strict mode: No use of `any`. Prefer `zod` or interfaces with complete typing.*
-  3. Reconstruct backend contracts and models with a focus on minimal, necessary endpoints (avoid redundant or legacy routes).
-
----
-
-### 4. API Implementation (Backend First)
-
-- **Rebuild backend using OpenAPI 3.x and TypeScript (`.ts` only):**
-  - Use explicit input/output models, error shapes, and authentication strategies.
-  - Document endpoints, types, and flows in both TypeScript type files and `docs/api-contracts.md`.
-  - Eliminate unused/redundant routes and fields; implement only required contract surface for UI.
-
----
+### 4. Backend Implementation
+- Build REST handlers that exactly match the contracts.
+- Enforce validation, authentication, and standardized error payloads.
+- Remove unused Base44 routes instead of porting them blindly.
 
 ### 5. Database Migration
+- Design Prisma/TypeORM migrations that mirror finalized contracts.
+- Store SQL/Prisma files under `.migration/` and reference them in the strategy log.
+- Confirm zero drift between DB schemas, OpenAPI, and runtime types.
 
-- **Prepare PostgreSQL models matching finalized contracts:**
-  - Use latest Postgres, via TypeORM/Prisma.
-  - Generate and document SQL/prisma migrations in `.migration/`.
-  - Ensure table schemas strictly conform to OpenAPI/TypeScript contracts; no drift.
+### 6. LLM / AI Functionality
+- Catalog every AI/LLM touchpoint and migrate to open/self-hosted or multi-provider strategies.
+- Provide typed stubs/fallbacks plus provider notes when full implementation is deferred.
 
----
-
-### 6. LLM/AI/Intelligence Rewrite
-
-- Identify all LLM, AI, and semantic features.
-- Refactor or replace with open/self-hosted or multi-provider logic.
-  - Use clearly typed contracts and stubs when full implementation isn't possible up front.
-  - Document provider strategies and fallbacks.
-
----
-
-### 7. Frontend Integration (After Backend)
-
-- **Frontend code should NOT be migrated until backend API and contracts are implemented and tested.**
-  - When backend is ready, export contracts/types for UI engineers.
-  - Provide frontend analysis only in `.migration/`, not in codebase itself.
-
----
+### 7. Frontend Integration (Backend Last)
+- Touch frontend code only after backend endpoints are stable, tested, and documented.
+- Export typed client helpers/SDK bindings for UI teams; keep additional UI notes in `.migration/`.
 
 ### 8. Documentation & Review
+- Reflect every change in `docs/` with tables, flow diagrams, and risk notes (security, performance, vendor lock-in).
+- Use `.migration/strategy.md` to capture “done/next/blocker” entries for cross-agent coordination.
 
-- Every migration, endpoint, contract, and schema change must be reflected in:
-  - Comprehensive tables, code blocks, and explanations in `docs/` (not inline in code except for TsDoc/OpenAPI Yaml).
-  - Include:
-    - UI flow breakdowns
-    - Frontend-backend integration points
-    - Security & performance considerations
-    - Potential bugs/edge cases
-    - New vendor lock-in risks or mitigations
+### 9. Testing & Acceptance
+- Run unit, integration, and e2e suites before shipping.
+- Block merges until tests pass and docs reference the new reality.
+- Capture regression tests for any bugs discovered while migrating.
 
----
-
-### 9. Testing & Review
-
-- Tests (Jest for unit/integration, Playwright for e2e) MUST precede code.
-- Never make breaking code changes or edits to endpoint/data contracts without explicit review and committed documentation.
-- Commit and merge only after clear, logical completion of work and written review.
-
----
-
-## Example Output in Each Phase
-
-- Use Markdown headings, tables, and code for documentation.
-- For API:  
+## Example Output Expectations
+- **API doc excerpt**
   ```
   ### POST /api/resource
 
-  | Field      | Type     | Required | Description          |
-  |------------|----------|----------|----------------------|
-  | id         | string   | yes      | Resource UUID        |
-  | payload    | object   | yes      | <ContractType>       |
+  | Field   | Type   | Required | Notes                |
+  |---------|--------|----------|----------------------|
+  | id      | string | yes      | UUID assigned server |
+  | payload | object | yes      | ResourceInput schema |
 
-  - Auth: Bearer token, Role: user
-  - Error: 400 (<ErrorType>), 401 (Unauthorized)
+  Auth: Bearer (role=user)
+  Errors: 400 ResourceValidationError, 401 Unauthorized, 429 RateLimitExceeded
   ```
-- For Contracts:  
+- **TypeScript contracts**
   ```ts
-  export interface ResourceInput { ... }
-  export interface ResourceOutput { ... }
+  export interface ResourceInput {
+    name: string;
+    metadata: Record<string, string>;
+  }
+
+  export interface ResourceOutput extends ResourceInput {
+    id: string;
+    createdAt: string;
+  }
   ```
-- For Migration Steps:
-  1. `Create OpenAPI-compliant endpoint /api/resource`
-  2. `Write ResourceInput/ResourceOutput contracts`
-  3. `Write and PASS tests for all expected behaviors`
-  4. `Update docs/api-contracts.md`
+- **Strategy entry**
+  1. Drafted POST `/api/resource` contract + tests (pending implementation).
+  2. Next: create Prisma migration for `resources` table, owner: migrate_base44.
+
+## Core Principles
+- Backend-first, contract-driven migration using TDD.
+- Single source of truth: OpenAPI spec + TypeScript types + documentation.
+- Aggressive documentation of security, performance, and edge cases.
+- Work is “done” only when contracts, code, tests, and docs match.
+
+Follow this playbook for each Base44-to-OpenAPI workstream to keep the migration precise, predictable, and auditable.
 
 ---
-
-## Summary: Strict Migration Principles
-
-- **Backend-first, contract-driven migration using TDD.**
-- **Single source of contracts: TypeScript types and OpenAPI schemas.**
-- **No code alteration outside structured, reviewed migration workflow.**
-- **Comprehensive Markdown documentation in `docs/` for all steps.**
-- **Security, edge cases, and performance are first-class documentation citizens.**
-
-Follow this cohesive guide for every Base44-to-OpenAPI migration using the opencode agent with rigorous test-driven discipline.

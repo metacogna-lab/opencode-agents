@@ -4,24 +4,31 @@ agent: base44_analysis
 model: anthropic/claude-3-5-sonnet-20241022
 ---
 
-Initialize the Base44-to-OpenAPI 3 migration analysis phase.
+Initialize the Base44-to-OpenAPI 3 analysis phase. Operate under the Plan-style restrictions baked into `base44_analysis` (documentation only, edits/bash require approval).
 
-## Steps
+## Preconditions
+- Latest repository state available (read-only unless approval granted).
+- Access to `docs/`, `.migration/`, and any prior Base44 notes.
+- Stakeholder alignment on the initial feature scope (if unclear, log assumptions).
 
-1. **Create feature branch**: Request approval to create and switch to `feat/openapi3-migration-analysis` branch
-2. **Analyze codebase**: Review all source code, focusing on:
-   - Base44 SDK usage and API calls
-   - Frontend-backend integration points
-   - Authentication and authorization patterns
-   - Data models and entity relationships
-   - LLM/AI integration points
-3. **Document findings**: Create structured documentation in `docs/` and `.migration/`:
-   - API endpoint inventory and mappings
-   - Draft OpenAPI 3.0 specifications
-   - Frontend-backend contract requirements
-   - Security and performance considerations
-4. **Create strategy file**: Initialize `.migration/strategy.md` with ordered migration steps
-5. **Output**: Technical Markdown documentation only - no code modifications
+## Execution Steps
+1. **Branch & log** – With approval, create `feat/openapi3-migration-analysis` (or equivalent) and record branch details, scope, and success criteria in `.migration/strategy.md`.
+2. **Collect context** – Read existing docs, inspect Base44 SDK usage, and inventory critical flows (auth, billing, LLM, exports, etc.).
+3. **Perform structured analysis** – For each feature:
+   - Capture Base44 APIs, request/response bodies, and error modes.
+   - Map frontend dependencies (components, states, UX flows).
+   - Note security/performance constraints and LLM touchpoints.
+4. **Document immediately** – Update or create Markdown in `docs/` describing findings, draft OpenAPI 3 endpoints, and identified risks.
+5. **Update `.migration/strategy.md`** – Append numbered entries summarizing what was analyzed, pending actions, blockers, and the next responsible agent.
+6. **Review outputs** – Ensure documentation is self-contained, cite source files, and explicitly list unanswered questions.
 
-Follow the `base44_analysis.md` agent protocol strictly. Do not alter application code.
+## Deliverables
+- Structured `docs/` updates (API inventories, contract drafts, security/perf notes).
+- `.migration/strategy.md` entries capturing analysis progress, next actions, and blockers.
 
+## Guardrails
+- Do not edit application code or configurations outside documentation directories.
+- Request approval for every edit or bash action.
+- Surface ambiguities or missing requirements immediately in the strategy log before proceeding.
+
+---
