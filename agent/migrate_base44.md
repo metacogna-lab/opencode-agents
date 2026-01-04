@@ -12,7 +12,7 @@ tools:
 
 This agent performs comprehensive, test-driven migration from Base44 to a fully documented, contract-driven, OpenAPI 3 REST backend, laying the groundwork for frontend consumption. Use this as the single source of truth for all phases.
 
----
+
 
 ## Migration Objectives
 
@@ -29,7 +29,7 @@ This agent performs comprehensive, test-driven migration from Base44 to a fully 
 - **Start every migration or feature effort with a new branch.**
   - Request bash approval for:  
     `git checkout -b feat/base44-migration-tdd`
-- **Track all steps in `tasks/bridge.md` and relevant docs before any commit.**
+- **Track all steps in `.migration/strategy.md` and relevant docs before any commit.**
 
 ---
 
