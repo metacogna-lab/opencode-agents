@@ -13,7 +13,7 @@ Initialize the Base44-to-OpenAPI 3 analysis phase. Operate under the Plan-style 
 
 ## Execution Steps
 1. **Branch & log** – With approval, create `feat/openapi3-migration-analysis` (or equivalent) and record branch details, scope, and success criteria in `.migration/strategy.md`.
-2. **Collect context** – Read existing docs, inspect Base44 SDK usage, and inventory critical flows (auth, billing, LLM, exports, etc.).
+2. **Collect context** – Read existing docs, inspect Base44 SDK usage, and inventory critical flows (auth, billing, LLM, exports, etc.). Use `web_search` when researching Base44 patterns, OpenAPI best practices, or migration strategies.
 3. **Perform structured analysis** – For each feature:
    - Capture Base44 APIs, request/response bodies, and error modes.
    - Map frontend dependencies (components, states, UX flows).

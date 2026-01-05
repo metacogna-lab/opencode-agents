@@ -1,0 +1,41 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agent": {
+    "review": {
+      "mode": "subagent",
+      "prompt": "{file:./prompts/review.md}",
+      "tools": {
+        "edit": false,
+        "bash": false
+      }
+    },
+    "debug": {
+      "mode": "primary",
+      "tools": {
+        "read": true,
+        "bash": true
+      }
+    },
+    "rs_agent": {
+      "description": "The Canonical Rust Specialist. Strict, idiomatic, and safety-obsessed.",
+      "prompt": "{file:./prompts/rs_agent.md}",
+      "primary": true
+    },
+    "rs_dreamer": {
+      "mode": "subagent",
+      "prompt": "{file:./prompts/rs_dreamer.md}"
+    },
+    "rs_sentinel": {
+      "mode": "subagent",
+      "prompt": "{file:./prompts/rs_sentinel.md}"
+    },
+    "rs_supervisor": {
+      "mode": "subagent",
+      "prompt": "{file:./prompts/rs_supervisor.md}"
+    },
+    "planner_expert": {
+      "mode": "subagent",
+      "prompt": "{file:./agent/planner_expert.md}"
+    }
+  }
+}

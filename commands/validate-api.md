@@ -13,7 +13,7 @@ Confirm that the running API matches the documented contracts and type definitio
 
 ## Validation Workflow
 1. **Contract diff** – Compare implementation routes to OpenAPI paths/operations; note missing/extraneous endpoints.
-2. **Schema checks** – Use tooling or targeted tests to assert request/response structures (status codes, payloads, error envelopes) align with the spec.
+2. **Schema checks** – Use tooling or targeted tests to assert request/response structures (status codes, payloads, error envelopes) align with the spec. Use `web_search` when researching validation tools, contract testing approaches, or API testing best practices.
 3. **Auth & permissions** – Verify authentication schemes, scopes, and error responses behave as documented.
 4. **Type alignment** – Ensure TypeScript handlers adhere to the declared interfaces/Zod schemas (no `any`, correct discriminated unions).
 5. **Regression tests** – Run or extend contract-focused tests that hit every endpoint/edge case.

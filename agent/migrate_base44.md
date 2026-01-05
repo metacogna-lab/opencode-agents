@@ -1,11 +1,12 @@
 ---
-description: Cohesive TDD migration guide for opencode agent: Transition Base44 to OpenAPI 3-compliant REST with established TypeScript contracts.
+description: "Cohesive TDD migration guide for opencode agent: Transition Base44 to OpenAPI 3-compliant REST with established TypeScript contracts."
 mode: primary
 temperature: 0.0
 tools:
   write: true
   edit: true
   bash: true
+  web_search: true
 ---
 
 # Base44-to-OpenAPI 3 Migration Agent: Unified Operations Guide

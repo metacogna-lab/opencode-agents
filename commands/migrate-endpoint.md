@@ -13,7 +13,7 @@ Execute a single Base44 → OpenAPI 3 endpoint migration using the TDD playbook.
 - Feature branch created via `create-branch`.
 
 ## Migration Workflow
-1. **Identify scope** – Confirm the exact Base44 SDK call(s), affected UI flows, and DB tables for the endpoint.
+1. **Identify scope** – Confirm the exact Base44 SDK call(s), affected UI flows, and DB tables for the endpoint. Use `web_search` when researching migration patterns, REST best practices, or endpoint design strategies.
 2. **Write/extend tests first** – Author or update Jest/Playwright specs covering:
    - Happy paths and edge cases
    - Auth/permission checks

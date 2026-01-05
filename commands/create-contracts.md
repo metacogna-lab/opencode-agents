@@ -18,6 +18,7 @@ Translate analysis findings into enforceable contracts. Stay documentation-focus
    - Request parameters/body schema with validation rules
    - Response objects, error payloads, rate limits, versioning info
    - Auth/permission requirements
+   - Use `web_search` when researching OpenAPI schema patterns, authentication strategies, or REST API best practices
 3. **Define TypeScript types** – Generate strict types or Zod schemas for request/response/error shapes. Reject `any`; prefer discriminated unions for errors.
 4. **Sync docs** – Update `docs/api-contracts.md` with:
    - Endpoint tables
